@@ -105,3 +105,5 @@ header{padding-top:24px;padding-bottom:24px}.intro{padding:34px 0 26px}.intro h1
 .reminder-strip p { margin: 0; font-size: 13px; }
 .reminder-strip strong, .reminder-strip span { display: block; }
 .reminder-strip span { margin-top: 2px; color: var(--muted); font-size: 12px; }
+
+.location-picker{margin:1.3rem 0 1.25rem}.location-picker p{margin:0 0 .6rem;font-size:1rem;font-weight:600}.location-picker [role=group]{display:inline-flex;gap:4px;padding:4px;background:#191816;border:1px solid #494338;border-radius:10px}.location-picker button{font:inherit;font-weight:600;font-size:.96rem;padding:.65rem 1.4rem;border:0;border-radius:7px;background:transparent;color:#d2ccc3;cursor:pointer}.location-picker button[aria-pressed=true]{color:#201a10;background:#dfc28a}.location-picker small{display:block;letter-spacing:normal;line-height:1.5;margin-top:.55rem;color:#b3ada2;font-size:.88rem}.location-picker button:focus-visible{outline:2px solid white;outline-offset:2px}@media(max-width:650px){.location-picker [role=group]{display:flex}.location-picker button{flex:1}}

@@ -16,9 +16,15 @@ RIR 1 en multiarticulares y F en aislados durante los primeros siete días desde
 Pauta propia por semana en `month2.js`, armada desde la Semana 4 del Mes 1 (27 nov – 3 dic 2026). Cada serie trae repeticiones, kg sugeridos y RIR; el registro los muestra en la columna Objetivo y el reporte semanal los incluye. Progresión doble: una semana sube la carga y la siguiente las repeticiones con esa carga. Multiarticulares a RIR 1 (top sets a RIR 0 en la Semana 4) y aislados al fallo.
 Nuevos: encogimientos con mancuernas (trapecio) en el Día 2 y elevación de talones de pie (gemelo) en el Día 3. La Semana 1 fija su carga con RIR 2; no tienen foto todavía. «Editar pauta» sigue editando el Mes 1; los videos que pegue el entrenador también llegan al Mes 2.
 
+## Modo Casa
+
+En Registro, «¿Dónde entrenas hoy?» cambia entre **Gimnasio** (la rutina de siempre) y **Casa**, con los mismos tres días adaptados a mancuernas y bandas elásticas, sin banco ni máquinas. La pauta de casa está en `home.js` y es igual todas las semanas: RIR 1 en multiarticulares y F en aislados, sin kg sugeridos. «Editar pauta» solo edita el Mes 1 de gimnasio.
+
+Los días 0–2 de los registros son de gimnasio y los 3–5 de casa; cambiar de lugar no mueve registros. En el resumen semanal, un día hecho en casa cuenta como ese mismo día de la rutina. El historial y los reportes indican el lugar. Los ejercicios con banda aún no tienen foto. Con bandas se registran los kg que indique la banda, o 0.
+
 ## Cambio de ejercicio
 
-En Registro, «Cambiar ejercicio» pide un motivo y ofrece variantes que trabajan los mismos músculos, en orden de parecido. Con poco tiempo van primero los equipos que no requieren cargar discos. El cambio vale solo para esa sesión, conserva series, repeticiones y RIR, y está disponible antes de registrar series. Los kg sugeridos del Mes 2 no se trasladan, porque eran del ejercicio original. El ejercicio original y el motivo aparecen en el historial, el reporte semanal (PDF y CSV). Las listas están en `exercise-swaps.js`. Para no invalidar registros guardados, cambia el orden o añade opciones en lugar de quitarlas. Las variantes que no forman parte de la pauta se muestran sin foto ni video.
+En Registro, «Cambiar ejercicio» pide un motivo y ofrece variantes que trabajan los mismos músculos, en orden de parecido. Con poco tiempo van primero los equipos que no requieren cargar discos. El cambio vale solo para esa sesión, conserva series, repeticiones y RIR, y está disponible antes de registrar series. Los kg sugeridos del Mes 2 no se trasladan, porque eran del ejercicio original. El ejercicio original y el motivo aparecen en el historial, el reporte semanal (PDF y CSV). En Casa las variantes solo usan mancuernas y bandas. Las listas están en `exercise-swaps.js`. Para no invalidar registros guardados, cambia el orden o añade opciones en lugar de quitarlas. Las variantes que no forman parte de la pauta se muestran sin foto ni video.
 
 ## Recordatorios
 

@@ -6,6 +6,7 @@ const MONTH_NOTES=[
  'Las cuatro semanas del Mes 1 mantienen la misma pauta. Elige una semana y un día; ajusta la fecha a tu entrenamiento real.',
  'Cada semana del Mes 2 trae sus repeticiones, kg sugeridos y RIR, calculados desde tu Semana 4. Si no existe la carga exacta, usa la más cercana. Si no completas las repeticiones, repite esa carga la semana siguiente.'
 ];
+const HOME_NOTE='En Casa la pauta es la misma todas las semanas. Sube el peso o usa una banda más dura cuando completes el tope de repeticiones sin dolor.';
 function trainingWeekIndex(value){return Math.floor((dayNumber(value)-dayNumber(programStart()))/7);}
 const inProgram=i=>i>=0&&i<PROGRAM_WEEKS;
 // Mes que se muestra: el de la fecha elegida; si está fuera del programa, el de hoy.
@@ -25,14 +26,14 @@ function renderTrainingWeeks(){
  $('training-months').querySelectorAll('button').forEach(b=>b.onclick=()=>openTrainingMonth(Number(b.dataset.trainingMonth)));
  $('training-current').textContent=Math.floor(current/4)===month&&inProgram(current)?'SEMANA '+(current%4+1)+' · ACTUAL':'4 SEMANAS';
  $('training-weeks').innerHTML=Array.from({length:4},(_,n)=>{
-  const i=first+n,w=weekInfo(i),sessions=weekSessions(i),completed=new Set(sessions.filter(s=>s.finished).map(s=>s.day)).size;
-  const focus=month===1?'<small class="training-focus">'+escapeHTML(MONTH2.FOCUS[n])+'</small>':'';
+  const i=first+n,w=weekInfo(i),sessions=weekSessions(i),completed=new Set(sessions.filter(s=>s.finished).map(s=>dayInPlan(s.day))).size;
+  const focus=month===1&&!isHomeDay(day)?'<small class="training-focus">'+escapeHTML(MONTH2.FOCUS[n])+'</small>':'';
   return '<button type="button" class="training-week '+(i===selected?'active':'')+'" data-training-week="'+i+'" aria-pressed="'+(i===selected)+'"><span>Semana '+(n+1)+'</span><small>'+pretty(w.start)+' — '+pretty(w.end)+'</small><strong>'+(i===current?'Actual':i>current?'Próxima':'Anterior')+'</strong>'+focus+'<small>'+completed+' / 3 días completados</small></button>';
  }).join('');
  $('training-weeks').querySelectorAll('button').forEach(b=>b.onclick=()=>openTrainingWeek(Number(b.dataset.trainingWeek)));
  $('training-week-summary').textContent=inProgram(selected)
-  ?'Mes '+(Math.floor(selected/4)+1)+' → Semana '+(selected%4+1)+(selected>=4?' · '+MONTH2.FOCUS[selected%4]:' · Empujes / Tirón / Pierna + brazos')
+  ?'Mes '+(Math.floor(selected/4)+1)+' → Semana '+(selected%4+1)+(selected>=4&&!isHomeDay(day)?' · '+MONTH2.FOCUS[selected%4]:' · Empujes / Tirón / Pierna + brazos')
   :'La fecha seleccionada está fuera de las 8 semanas del programa. Puedes consultar tus registros o volver a una de sus semanas.';
- $('training-month-note').textContent=MONTH_NOTES[month];
+ $('training-month-note').textContent=isHomeDay(day)?HOME_NOTE:MONTH_NOTES[month];
 }
 renderTrainingWeeks();

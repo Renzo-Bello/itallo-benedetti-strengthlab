@@ -1,5 +1,5 @@
 'use strict';
-// Variantes de cada ejercicio de Itallo (Mes 1 y Mes 2). El cambio vale solo para esa sesión.
+// Variantes de cada ejercicio de Itallo (gimnasio y casa). El cambio vale solo para esa sesión.
 const EXERCISE_CATALOG = new Map([...ROUTINE.flatMap(day => day.exercises), ...MONTH2.newExercises()].map(ex => [ex.id, ex]));
 
 // `muscles` apunta al ejercicio de muscles.js que trabaja los mismos grupos.
@@ -19,7 +19,7 @@ const SWAP_EXERCISES = {
   'laterales-sentado': {name: 'Vuelos laterales sentado', gear: 'Mancuernas', muscles: 'laterales', note: 'Sin impulso. Usa algo menos de carga y registra los kg por mancuerna.'},
   // Tríceps
   'triceps-maquina': {name: 'Extensión de tríceps en máquina', gear: 'Máquina', muscles: 'triceps-v', note: 'Codos fijos en el apoyo.'},
-  'triceps-mancuerna': {name: 'Extensión de tríceps sobre la cabeza con mancuerna', gear: 'Mancuernas', muscles: 'triceps-v', note: 'Codos apuntando al frente; baja con control.'},
+  'triceps-mancuerna': {name: 'Extensión de tríceps sobre la cabeza con mancuerna', gear: 'Mancuernas', muscles: 'triceps-v', image: 'assets/ai-casa-triceps-mancuerna.jpg', note: 'Codos apuntando al frente; baja con control.'},
   'triceps-cuerda': {name: 'Extensión de tríceps con cuerda', gear: 'Polea', muscles: 'triceps-v', note: 'Codos pegados al torso; separa la cuerda al final.'},
   'frances-mancuernas': {name: 'Press francés con mancuernas', gear: 'Mancuernas', muscles: 'triceps-v', note: 'Codos fijos. Registra los kg por mancuerna.'},
   // Espalda y trapecio
@@ -37,13 +37,13 @@ const SWAP_EXERCISES = {
   // Bíceps
   'curl-polea': {name: 'Curl de bíceps en polea', gear: 'Polea', muscles: 'inclinado-curl', note: 'Codos pegados al torso.'},
   'curl-predicador-maquina': {name: 'Curl predicador en máquina', gear: 'Máquina', muscles: 'inclinado-curl', note: 'Brazos apoyados; no extiendas el codo de golpe.'},
-  'curl-mancuernas': {name: 'Curl de bíceps de pie con mancuernas', gear: 'Mancuernas', muscles: 'inclinado-curl', note: 'Sin balanceo. Registra los kg por mancuerna.'},
+  'curl-mancuernas': {name: 'Curl de bíceps de pie con mancuernas', gear: 'Mancuernas', muscles: 'inclinado-curl', image: 'assets/ai-casa-curl-mancuernas.jpg', note: 'Sin balanceo. Registra los kg por mancuerna.'},
   'curl-concentrado': {name: 'Curl concentrado sentado', gear: 'Mancuernas', muscles: 'predicador-unilateral', side: true, note: 'Apoya el codo en la cara interna del muslo. Registra los kg de la mancuerna.'},
   'curl-polea-unilateral': {name: 'Curl unilateral en polea', gear: 'Polea', muscles: 'predicador-unilateral', side: true, note: 'Codo pegado al torso. Registra los kg por lado.'},
   // Pierna
   'prensa': {name: 'Prensa de piernas', gear: 'Máquina de discos', muscles: 'hack', note: 'Baja sin despegar la pelvis del respaldo. Detén el ejercicio si aparece dolor.'},
   'sentadilla-smith': {name: 'Sentadilla en Smith', gear: 'Smith', muscles: 'hack', note: 'Pies algo adelantados y recorrido cómodo. Detén el ejercicio si aparece dolor.'},
-  'sentadilla-goblet': {name: 'Sentadilla goblet', gear: 'Mancuernas', muscles: 'hack', note: 'Mancuerna delante del pecho y pie completo apoyado. Detén el ejercicio si aparece dolor.'},
+  'sentadilla-goblet': {name: 'Sentadilla goblet', gear: 'Mancuernas', muscles: 'hack', image: 'assets/ai-casa-goblet.jpg', note: 'Mancuerna delante del pecho y pie completo apoyado. Detén el ejercicio si aparece dolor.'},
   'extension-polea': {name: 'Extensión de cuádriceps en polea', gear: 'Polea', muscles: 'leg-extension', side: true, note: 'Una pierna a la vez. Registra los kg por lado. Detén el ejercicio si aparece dolor.'},
   'prensa-pies-bajos': {name: 'Prensa con pies bajos', gear: 'Máquina de discos', muscles: 'hack', note: 'Pies en la parte baja de la plataforma, sin levantar los talones. Detén el ejercicio si aparece dolor.'},
   'curl-femoral-tumbado': {name: 'Curl femoral tumbado', gear: 'Máquina', muscles: 'leg-curl', note: 'Pelvis pegada al banco. Detén el ejercicio si aparece dolor.'},
@@ -54,6 +54,43 @@ const SWAP_EXERCISES = {
   'gemelos-prensa': {name: 'Elevación de talones en prensa', gear: 'Máquina de discos', muscles: 'gemelos', note: 'Pausa de 2 s abajo y 1 s arriba. Detén el ejercicio si aparece dolor.'},
   'gemelos-sentado': {name: 'Elevación de talones sentado', gear: 'Máquina', muscles: 'gemelos', note: 'Pausa de 2 s abajo y 1 s arriba. Detén el ejercicio si aparece dolor.'},
   'gemelos-smith': {name: 'Elevación de talones en Smith', gear: 'Smith', muscles: 'gemelos', note: 'Punta de los pies sobre un apoyo firme. Detén el ejercicio si aparece dolor.'},
+  // Casa · pecho, hombros y tríceps (mancuernas y bandas, sin banco)
+  'press-suelo': {name: 'Press de pecho con mancuernas en el suelo', gear: 'Mancuernas', muscles: 'press-pecho', image: 'assets/ai-casa-press-suelo.jpg', note: 'Rodillas flexionadas. Cuando los brazos toquen suavemente el suelo, empuja hacia arriba. Registra los kg por mancuerna.'},
+  'press-suelo-unilateral': {name: 'Press en el suelo a una mano', gear: 'Mancuernas', muscles: 'press-pecho', side: true, note: 'Tronco quieto y rodillas flexionadas. Registra los kg de la mancuerna.'},
+  'press-banda': {name: 'Press de pecho de pie con banda', gear: 'Banda', muscles: 'press-pecho', note: 'Pasa la banda por detrás de la espalda, a la altura del pecho, y empuja al frente. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'aperturas-banda': {name: 'Aperturas de pecho con banda', gear: 'Banda', muscles: 'peck', note: 'Banda fija detrás de ti a la altura del pecho. Codos semiflexionados; junta las manos al frente y vuelve lento. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'aperturas-suelo': {name: 'Aperturas con mancuernas en el suelo', gear: 'Mancuernas', muscles: 'peck', note: 'Codos semiflexionados; baja hasta que los brazos toquen suavemente el suelo. Registra los kg por mancuerna.'},
+  'press-hombro-banda': {name: 'Press de hombros con banda', gear: 'Banda', muscles: 'militar-mancuernas', note: 'Pisa la banda y empuja hacia arriba sin arquear la espalda. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'militar-unilateral': {name: 'Press militar a una mano', gear: 'Mancuernas', muscles: 'militar-mancuernas', side: true, note: 'Abdomen firme, sin inclinar el tronco. Registra los kg de la mancuerna.'},
+  'laterales-banda': {name: 'Vuelos laterales con banda', gear: 'Banda', muscles: 'laterales', note: 'Pisa la banda y sube los codos hasta la altura del hombro. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'triceps-banda': {name: 'Extensión de tríceps con banda', gear: 'Banda', muscles: 'triceps-v', note: 'Banda fija en lo alto de una puerta cerrada. Codos pegados al torso; extiende hasta abajo. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'frances-suelo': {name: 'Press francés con mancuernas en el suelo', gear: 'Mancuernas', muscles: 'triceps-v', note: 'Túmbate boca arriba y mueve solo los codos. Registra los kg por mancuerna.'},
+  'patada-triceps': {name: 'Patada de tríceps con mancuerna', gear: 'Mancuernas', muscles: 'triceps-v', side: true, note: 'Inclina el tronco, brazo junto al cuerpo, y extiende el codo. Registra los kg de la mancuerna.'},
+  // Casa · espalda, trapecio y bíceps
+  'jalon-banda': {name: 'Jalón al pecho con banda', gear: 'Banda', muscles: 'jalon', note: 'Banda fija en lo alto de una puerta cerrada. De rodillas o sentado, lleva los codos hacia las costillas sin impulso. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'jalon-banda-unilateral': {name: 'Jalón a una mano con banda', gear: 'Banda', muscles: 'jalon', side: true, note: 'Banda fija en lo alto de una puerta cerrada. Lleva el codo a la cadera. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'pullover-suelo': {name: 'Pullover con mancuerna en el suelo', gear: 'Mancuernas', muscles: 'pullover-polea', note: 'Sujeta una mancuerna con ambas manos y llévala en arco hacia atrás, en un recorrido cómodo.'},
+  'remo-banda': {name: 'Remo sentado con banda, agarre abierto', gear: 'Banda', muscles: 'remo-polea-abierto', note: 'Banda fija al frente, a la altura del pecho. Lleva los codos atrás y afuera con el torso estable. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'remo-banda-unilateral': {name: 'Remo a una mano con banda', gear: 'Banda', muscles: 'remo-unilateral', side: true, note: 'Banda fija al frente. Lleva el codo a la cadera sin rotar el torso. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'remo-inclinado': {name: 'Remo inclinado con dos mancuernas', gear: 'Mancuernas', muscles: 'remo-unilateral', note: 'Inclina el tronco desde las caderas, espalda neutra. Registra los kg por mancuerna.'},
+  'remo-abierto-mancuernas': {name: 'Remo inclinado con codos abiertos', gear: 'Mancuernas', muscles: 'remo-polea-abierto', note: 'Espalda neutra; junta las escápulas arriba. Registra los kg por mancuerna.'},
+  'remo-mancuerna': {name: 'Remo a una mano con mancuerna', gear: 'Mancuernas', muscles: 'remo-unilateral', side: true, image: 'assets/ai-remo-unilateral.jpg', note: 'Apoya la mano libre en una silla firme o en tu muslo y lleva el codo a la cadera. Registra los kg de la mancuerna.'},
+  'encogimientos-banda': {name: 'Encogimientos con banda', gear: 'Banda', muscles: 'encogimientos', note: 'Pisa la banda; pausa 1–2 s arriba y baja lento. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'encogimientos-unilateral': {name: 'Encogimientos a una mano con mancuerna', gear: 'Mancuernas', muscles: 'encogimientos', side: true, note: 'Sin inclinar el tronco; pausa 1–2 s arriba. Registra los kg de la mancuerna.'},
+  'curl-banda': {name: 'Curl de bíceps con banda', gear: 'Banda', muscles: 'inclinado-curl', note: 'Pisa la banda, codos pegados al torso y bajada lenta. Registra los kg que indica tu banda; si no los trae, registra 0.'},
+  'curl-martillo': {name: 'Curl martillo con mancuernas', gear: 'Mancuernas', muscles: 'inclinado-curl', note: 'Palmas enfrentadas y sin balanceo. Registra los kg por mancuerna.'},
+  // Casa · pierna
+  'sentadilla-banda': {name: 'Sentadilla con banda', gear: 'Banda', muscles: 'hack', note: 'Pisa la banda y sujétala a la altura de los hombros. Registra los kg que indica tu banda; si no los trae, registra 0. Detén el ejercicio si aparece dolor.'},
+  'sentadilla-mancuernas': {name: 'Sentadilla con mancuernas a los lados', gear: 'Mancuernas', muscles: 'hack', note: 'Pie completo apoyado y recorrido cómodo. Registra los kg por mancuerna. Detén el ejercicio si aparece dolor.'},
+  'sentadilla-dividida': {name: 'Sentadilla dividida con mancuernas', gear: 'Mancuernas', muscles: 'hack', side: true, note: 'Un pie delante del otro, sin moverlos. Registra los kg por mancuerna. Detén el ejercicio si aparece dolor.'},
+  'extension-banda': {name: 'Extensión de piernas sentado con banda', gear: 'Banda', muscles: 'leg-extension', side: true, note: 'Sentado en una silla firme, con la banda en el tobillo y fija detrás. Extiende la rodilla y vuelve lento. Registra los kg que indica tu banda; si no los trae, registra 0. Detén el ejercicio si aparece dolor.'},
+  'curl-femoral-banda': {name: 'Curl femoral con banda', gear: 'Banda', muscles: 'leg-curl', side: true, note: 'Boca abajo o de pie, con la banda en el tobillo y fija al frente a ras de suelo. Lleva el talón al glúteo. Registra los kg que indica tu banda; si no los trae, registra 0. Detén el ejercicio si aparece dolor.'},
+  'puente-gluteo': {name: 'Puente de glúteo con mancuerna', gear: 'Mancuernas', muscles: 'rumano-mancuernas', note: 'Mancuerna sobre la cadera; sube hasta alinear tronco y muslos. Detén el ejercicio si aparece dolor.'},
+  'aductor-banda': {name: 'Aductor de pie con banda', gear: 'Banda', muscles: 'aductores', side: true, note: 'Banda en el tobillo, fija a un lado a ras de suelo. Cruza la pierna por delante, con apoyo si lo necesitas. Registra los kg que indica tu banda; si no los trae, registra 0. Detén el ejercicio si aparece dolor.'},
+  'zancada-lateral': {name: 'Zancada lateral con mancuerna', gear: 'Mancuernas', muscles: 'sentadilla-sumo', side: true, note: 'Rango cómodo y pie de apoyo firme. Registra los kg de la mancuerna. Detén el ejercicio si aparece dolor.'},
+  'gemelos-mancuernas': {name: 'Elevación de talones con mancuernas', gear: 'Mancuernas', muscles: 'gemelos', note: 'De pie, sube los talones con pausa de 1 s arriba y baja lento. Registra los kg por mancuerna. Detén el ejercicio si aparece dolor.'},
+  'gemelos-banda': {name: 'Extensión de tobillo sentado con banda', gear: 'Banda', muscles: 'gemelos', side: true, note: 'Pierna estirada y banda en la planta del pie. Empuja la punta y vuelve lento. Registra los kg que indica tu banda; si no los trae, registra 0. Detén el ejercicio si aparece dolor.'},
+  'gemelos-sentado-mancuernas': {name: 'Elevación de talones sentado con mancuernas', gear: 'Mancuernas', muscles: 'gemelos', note: 'Mancuernas sobre los muslos; pausa de 1 s arriba. Registra los kg por mancuerna. Detén el ejercicio si aparece dolor.'},
 };
 
 // Orden de sugerencia: primero la opción más parecida que usa otra estación.
@@ -77,12 +114,37 @@ const alternatives = {
   'triceps-v': ['triceps-cuerda', 'triceps-maquina', 'frances-mancuernas'],
 };
 
-function exerciseAlternatives(id) { return Object.hasOwn(alternatives, id) ? alternatives[id] : []; }
-function allowedExerciseSwaps(id) { return exerciseAlternatives(id); }
+// En Casa: solo mancuernas y bandas, sin banco.
+const HOME_ALTERNATIVES = {
+  'press-suelo': ['press-banda', 'press-suelo-unilateral', 'aperturas-suelo'],
+  'aperturas-banda': ['aperturas-suelo', 'press-banda', 'press-suelo-unilateral'],
+  'militar-mancuernas': ['press-hombro-banda', 'press-arnold', 'militar-unilateral'],
+  'laterales': ['laterales-banda', 'laterales-sentado'],
+  'triceps-banda': ['triceps-mancuerna', 'frances-suelo', 'patada-triceps'],
+  'jalon-banda': ['jalon-banda-unilateral', 'pullover-suelo', 'remo-inclinado'],
+  'remo-banda': ['remo-abierto-mancuernas', 'remo-inclinado', 'remo-banda-unilateral'],
+  'remo-mancuerna': ['remo-banda-unilateral', 'remo-inclinado', 'remo-abierto-mancuernas'],
+  'encogimientos': ['encogimientos-banda', 'encogimientos-unilateral'],
+  'curl-mancuernas': ['curl-banda', 'curl-concentrado', 'curl-martillo'],
+  'sentadilla-goblet': ['sentadilla-banda', 'sentadilla-mancuernas', 'sentadilla-dividida'],
+  'extension-banda': ['sentadilla-dividida', 'sentadilla-banda', 'sentadilla-mancuernas'],
+  'curl-femoral-banda': ['rumano-mancuernas', 'puente-gluteo'],
+  'aductor-banda': ['sentadilla-sumo', 'zancada-lateral'],
+  'gemelos-mancuernas': ['gemelos-banda', 'gemelos-sentado-mancuernas'],
+  'curl-concentrado': ['curl-banda', 'curl-mancuernas', 'curl-martillo'],
+  'triceps-mancuerna': ['triceps-banda', 'frances-suelo', 'patada-triceps'],
+};
+
+function exerciseAlternatives(id, home) {
+  const list = home ? HOME_ALTERNATIVES : alternatives;
+  return Object.hasOwn(list, id) ? list[id] : [];
+}
+// Un ejercicio puede estar en ambos lugares; los registros guardados valen para los dos.
+function allowedExerciseSwaps(id) { return [...exerciseAlternatives(id, false), ...exerciseAlternatives(id, true)]; }
 
 const SWAP_REASONS = Object.freeze({
   ocupada: 'Está ocupada',
-  falta: 'No está en mi gimnasio',
+  falta: 'No tengo el equipo',
   tiempo: 'Tengo poco tiempo',
   molestia: 'Siento una molestia',
   otro: 'Otro motivo',

@@ -28,3 +28,7 @@ Estilo compartido: fotografía realista para tarjetas StrengthLab, gimnasio oscu
 | assets/ai-fondos-maquina.jpg | Seated triceps dip press machine: seated with upright back against backrest, feet on floor, hands gripping TWO side handles next to hips and pressing them downward, elbows tucked. This is a selectorized seated dip machine, not parallel bars, not chest press. Full body and plausible machine visible. |
 
 Leg curl utiliza la variante tumbada seleccionada tras revisión. Las fotos anteriores sin prefijo ai- conservan su atribución a free-exercise-db (Unlicense), véase IMAGE-LICENSE.md.
+
+## Modo Casa
+
+`ai-casa-press-suelo.jpg`, `ai-casa-goblet.jpg`, `ai-casa-curl-mancuernas.jpg` y `ai-casa-triceps-mancuerna.jpg` provienen de la biblioteca de imágenes de StrengthLab. Los ejercicios con banda no tienen foto.
