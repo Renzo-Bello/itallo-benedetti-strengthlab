@@ -17,8 +17,9 @@ const Plan = (()=>{
   // Casa: la misma pauta todas las semanas, con su RIR (home.js).
   if(isHomeDay(day))return homeDay(dayInPlan(day));
   const start=state.programStart||Object.values(state.sessions||{}).filter(hasRecord).map(s=>s.date).sort()[0]||date;const offset=(Date.parse(date+'T12:00:00Z')-Date.parse(start+'T12:00:00Z'))/86400000;
-  // Semanas 5 a 8: pauta propia del Mes 2 para esa semana (month2.js).
-  if(offset>=28&&offset<56&&typeof MONTH2!=='undefined')return MONTH2.day(day,Math.floor((offset-28)/7));
+  // Meses 2 y 3: pauta propia para cada semana (month2.js y month3.js).
+  const month=offset<0?null:MONTH_PLANS[Math.floor(offset/28)];
+  if(month)return month.day(day,Math.floor(offset%28/7));
   const plan=structuredClone(ROUTINE[day]);if(offset<0||offset>=28)for(const ex of plan.exercises)ex.targetRir=ex.targetRir.map(()=>'');return plan;}
  function refreshEmptySessions(state){for(const s of Object.values(state.sessions||{}))if(!hasRecord(s)&&s.day<DAYS_PER_PLACE*2){s.plan=forDate(s.day,s.date,state);try{validateExerciseSwaps(s,s.plan);}catch{delete s.exerciseSwaps;delete s.swapReasons;}}}
  function upgrade(input){if(input?.revision===2)return validate(input);if(input?.athlete!=='itallo-benedetti'||input?.version!==1||!Array.isArray(input.exercises))throw Error('Pauta anterior inválida.');const next=current(),changed=new Set(['jalon','remo-unilateral','triceps-v']);for(const e of next.exercises){const old=input.exercises.find(v=>v?.id===e.id);if(!old)continue;if(!changed.has(e.id)){e.sets=old.sets;e.reps=old.reps;e.rir=Array.from({length:Number.isInteger(old.sets)&&old.sets>=1&&old.sets<=8?old.sets:0},()=>e.rir[0]);}e.video=old.video;}return validate(next);}

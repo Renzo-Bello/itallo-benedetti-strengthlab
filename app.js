@@ -81,7 +81,7 @@ function renderPlace(){
  $('days').innerHTML=ROUTINE.map((d,i)=>`<button class="day ${i+start===day?'active':''}" aria-pressed="${i+start===day}" data-day="${i+start}"><small>DÍA 0${i+1}</small><strong>${escapeHTML(d.name)}</strong></button>`).join('');
  $('effort-note').textContent=home
   ?'Casa: RIR 1 en multiarticulares y F en aislados, igual todas las semanas. Cuando completes el tope de repeticiones en todas las series y sin dolor, sube el peso o usa una banda más dura. F = fallo técnico: termina cuando no puedas completar otra repetición con buena técnica.'
-  :'Mes 1 · Semanas 1–4: RIR 1 en multiarticulares y F en aislados. Mes 2 · Semanas 5–8: cada serie trae su RIR y sus kg sugeridos. F = fallo técnico: termina cuando no puedas completar otra repetición con buena técnica.';
+  :'Mes 1 · Semanas 1–4: RIR 1 en multiarticulares y F en aislados. Meses 2 y 3 · Semanas 5–12: cada serie trae su RIR y sus kg sugeridos. F = fallo técnico: termina cuando no puedas completar otra repetición con buena técnica.';
  $('cardio-name').textContent=cardioName(day);
  $('cardio-help').textContent=home?'15 minutos postentreno · bicicleta si tienes, o caminata a ritmo cómodo, solo si no provoca molestias.':'15 minutos postentreno · ritmo cómodo, solo si no provoca molestias.';
 }

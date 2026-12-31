@@ -4,10 +4,10 @@ const dayNumber=value=>Date.parse(value+'T00:00:00Z')/DAY_MS;
 const addDays=(value,n)=>new Date((dayNumber(value)+n)*DAY_MS).toISOString().slice(0,10);
 function programStart(){return state.programStart||recordedSessions()[0]?.date||today();}
 
-let reportIndex=Math.max(0,Math.min(7,Math.floor((dayNumber(today())-dayNumber(programStart()))/7)));
+let reportIndex=Math.max(0,Math.min(PROGRAM_WEEKS-1,Math.floor((dayNumber(today())-dayNumber(programStart()))/7)));
 function weekInfo(index){const start=addDays(programStart(),index*7);return {start,end:addDays(start,6),month:Math.floor(index/4)+1,week:index%4+1};}
 function weekSessions(index){const w=weekInfo(index);return recordedSessions().filter(s=>s.date>=w.start&&s.date<=w.end);}
-function updatePeriodCaption(){const i=Math.floor((dayNumber(date)-dayNumber(programStart()))/7);$('session-period').textContent=i>=0&&i<8?`Mes ${Math.floor(i/4)+1} / Semana ${i%4+1}`:'Fuera de las 8 semanas del programa';}
+function updatePeriodCaption(){const i=Math.floor((dayNumber(date)-dayNumber(programStart()))/7);$('session-period').textContent=i>=0&&i<PROGRAM_WEEKS?`Mes ${Math.floor(i/4)+1} / Semana ${i%4+1}`:`Fuera de las ${PROGRAM_WEEKS} semanas del programa`;}
 function renderReportControls(){
  $('program-start').value=programStart();
  document.querySelectorAll('[data-month]').forEach(b=>{const active=Number(b.dataset.month)===Math.floor(reportIndex/4);b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);});

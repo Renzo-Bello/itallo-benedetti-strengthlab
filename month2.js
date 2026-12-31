@@ -176,8 +176,9 @@ const MONTH2 = (() => {
 
  // Pauta de un día (0–2) en una semana del Mes 2 (0–3). Nombre, foto y video vienen
  // de la rutina base, para que los videos que pauta el entrenador también lleguen aquí.
- function day(dayIndex, weekIndex) {
-  const base = ROUTINE[dayIndex], spec = DAYS[dayIndex], w = Math.max(0, Math.min(3, weekIndex));
+ // El Mes 3 (month3.js) arma sus días con la misma función.
+ function build(days, notes, dayIndex, weekIndex) {
+  const base = ROUTINE[dayIndex], spec = days[dayIndex], w = Math.max(0, Math.min(3, weekIndex));
   if (!base || !spec) return null;
   return {
    name: base.name,
@@ -190,7 +191,7 @@ const MONTH2 = (() => {
      name: source ? source.name : extra.name,
      blocks: structuredClone(blocks),
      body: source ? source.body : false,
-     note: NOTES[id] ?? (source ? source.note : extra.note),
+     note: notes[id] ?? NOTES[id] ?? (source ? source.note : extra.note),
      image: source ? source.image : '',
      targetRir: targetRir(blocks, rir),
      video: source ? source.video || '' : '',
@@ -199,10 +200,12 @@ const MONTH2 = (() => {
   };
  }
 
+ const day = (dayIndex, weekIndex) => build(DAYS, NOTES, dayIndex, weekIndex);
+
  // Ejercicios del Mes 2 que no están en el Mes 1 (para el gráfico de progreso).
  function newExercises() {
   return DAYS.flatMap((_, d) => day(d, 0).exercises).filter(e => NEW[e.id]);
  }
 
- return {FOCUS, day, newExercises};
+ return {FOCUS, day, newExercises, build, T, B, M, week};
 })();
